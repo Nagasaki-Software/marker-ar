@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マーカーAR</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three/build/three.module.js",
+  "three/addons/": "./lib/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header id="bar">
+  <label>カメラ <select id="camSel"></select></label>
+  <button id="scaleBtn" type="button">縮小表示</button>
+  <label>モデルの単位 <select id="unit">
+    <option value="auto">自動</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option>
+  </select></label>
+  <label><input id="mirror" type="checkbox"> 左右反転</label>
+  <label>マーカーの大きさ <input id="markerMm" type="number" min="10" max="2000" step="1"> mm</label>
+  <label>カメラの画角 <input id="hfov" type="number" min="30" max="120" step="1"> 度</label>
+  <label class="file">モデルを開く<input id="file" type="file" accept=".glb"></label>
+  <a href="marker.html" target="_blank">マーカーを印刷</a>
+</header>
+<main id="wrap">
+  <div id="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="gl"></canvas>
+  </div>
+</main>
+<footer id="status">準備中…</footer>
+
+<script>window.cvReady = new Promise(r => { window.Module = { onRuntimeInitialized: r }; });</script>
+<script src="lib/opencv/opencv.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>マーカー印刷</title>
+<style>
+  body { font-family: "Meiryo", "メイリオ", sans-serif; margin: 20px; }
+  .panel { margin-bottom: 16px; line-height: 1.8; }
+  select, button { font: inherit; padding: 4px 10px; }
+  #sheet { display: flex; justify-content: center; }
+  #sheet img { image-rendering: pixelated; display: block; }
+  #frame { padding: 15mm; background: #fff; border: 1px dashed #bbb; }
+  #label { text-align: center; font-size: 11pt; margin-top: 4mm; }
+  @media print {
+    .panel { display: none; }
+    body { margin: 0; }
+    #frame { border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <b>目印（ARマーカー）の印刷</b><br>
+  大きさ：<select id="size">
+    <option value="50">50 mm</option>
+    <option value="100">100 mm</option>
+    <option value="150" selected>150 mm（A4・おすすめ）</option>
+    <option value="180">180 mm（A4いっぱい）</option>
+    <option value="250">250 mm（A3）</option>
+    <option value="380">380 mm（A2）</option>
+    <option value="550">550 mm（A1）</option>
+  </select>
+  <button id="print" type="button">印刷する</button><br>
+  ・印刷画面で「倍率：100%」または「実際のサイズ」を選び、用紙は大きさに合わせて選んでください。<br>
+  ・印刷後、<b>黒い四角の一辺を定規で測り</b>、その長さ（mm）をARの画面の「マーカーの大きさ」に入力してください。<br>
+  ・紙が曲がると位置がずれます。厚紙や板に貼ると安定します。
+</div>
+<div id="sheet"><div id="frame"><img id="img" alt="マーカー"><div id="label"></div></div></div>
+
+<script>window.cvReady = new Promise(r => { window.Module = { onRuntimeInitialized: r }; });</script>
+<script src="lib/opencv/opencv.js"></script>
+<script type="module">
+  import { markerCanvas } from './markergen.js';
+  await window.cvReady;
+  const img = document.getElementById('img');
+  img.src = markerCanvas(window.cv, 600).toDataURL();
+  const sizeSel = document.getElementById('size');
+  const apply = () => {
+    img.style.width = img.style.height = `${sizeSel.value}mm`;
+    document.getElementById('label').textContent = `マーカーAR用　黒い四角の一辺 ${sizeSel.value} mm（印刷後に実測してください）`;
+  };
+  sizeSel.addEventListener('change', apply);
+  document.getElementById('print').addEventListener('click', () => print());
+  apply();
+</script>
+</body>
+</html>
